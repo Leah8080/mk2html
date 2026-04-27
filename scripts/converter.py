@@ -52,8 +52,9 @@ def convert_markdown_to_html(
     # 生成 Pygments CSS
     pygments_css = ""
     if not no_css:
-        pygments_style = theme.get("pygments_style", "friendly")
-        pygments_css = HtmlFormatter(style=pygments_style).get_style_defs('.codehilite')
+        pygments_style = theme.get("pygments_style")
+        if pygments_style:
+            pygments_css = HtmlFormatter(style=pygments_style).get_style_defs('.codehilite')
 
     # 组装 HTML
     html = HTML_TEMPLATE.format(

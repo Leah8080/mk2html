@@ -88,5 +88,19 @@ THEMES = {
             hr { border: 0; border-top: 1px solid #3e4451; margin: 2em 0; }
         """,
         "pygments_style": "one-dark"
+    },
+    "minimal": {
+        "name": "极简模式 (体积最小)",
+        "css": """
+            body { font-family: sans-serif; line-height: 1.5; max-width: 800px; margin: auto; padding: 2em; color: #1a1a1a; }
+            h1, h2, h3 { border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+            pre { background: #f0f0f0; padding: 10px; border-radius: 3px; overflow: auto; }
+            code { background: #f0f0f0; padding: 2px 4px; border-radius: 3px; font-size: 0.9em; }
+            blockquote { border-left: 5px solid #ccc; padding-left: 15px; color: #666; margin: 1em 0; }
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+            img { max-width: 100%; }
+        """,
+        "pygments_style": None
     }
 }
