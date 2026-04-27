@@ -245,6 +245,7 @@ def batch_convert(
             f"输出目录: [bold magenta]{out_dir}[/bold magenta]",
             title="[bold blue]开始批量转换[/bold blue]",
             border_style="blue",
+            expand=False,
         )
     )
 
@@ -301,6 +302,7 @@ def batch_convert(
         f"输出目录: [bold blue]{out_dir}[/bold blue]",
         title="[bold green]转换摘要[/bold green]",
         border_style="green" if failed_count == 0 else "yellow",
+        expand=False,
     )
     console.print(summary_panel)
 
