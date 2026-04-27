@@ -133,7 +133,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
 MARKDOWN_EXTENSIONS = [
     ExtraExtension(),
-    TocExtension(permalink=True),
+    TocExtension(),
     "markdown.extensions.nl2br",
     "markdown.extensions.sane_lists",
     "markdown.extensions.meta",
