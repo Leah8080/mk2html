@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Markdown to HTML Converter
-将 Markdown 文档转换为 HTML 文件
+将 Markdown 文档转换为 HTML 文件，支持单文件和批量处理
 """
 
 import argparse
@@ -189,25 +189,163 @@ def convert_markdown_to_html(
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(html_template)
 
-    print(f"转换成功: {input_path} -> {output_path}")
+    print(f"转换成功: {input_path.name} -> {output_path.name}")
     return html_template
+
+
+def batch_convert(
+    input_dir: str,
+    recursive: bool = False,
+    embed_css: bool = False,
+):
+    """
+    批量转换目录下的所有 Markdown 文件
+
+    Args:
+        input_dir: 输入目录路径
+        recursive: 是否递归处理子目录
+        embed_css: 是否嵌入 CSS 样式
+    """
+    input_path = Path(input_dir)
+
+    # 检查输入目录是否存在
+    if not input_path.exists():
+        raise FileNotFoundError(f"输入目录不存在: {input_dir}")
+
+    if not input_path.is_dir():
+        raise NotADirectoryError(f"不是一个有效的目录: {input_dir}")
+
+    # 查找所有 Markdown 文件
+    pattern = "**/*.md" if recursive else "*.md"
+    md_files = list(input_path.glob(pattern))
+
+    if not md_files:
+        print(f"在 {input_dir} 中没有找到 Markdown 文件")
+        return
+
+    print(f"找到 {len(md_files)} 个 Markdown 文件")
+    print("-" * 50)
+
+    success_count = 0
+    failed_count = 0
+
+    for md_file in md_files:
+        try:
+            # 创建输出目录（与 Markdown 文件同目录下的 out 文件夹）
+            out_dir = md_file.parent / "out"
+            out_dir.mkdir(exist_ok=True)
+
+            # 输出文件路径
+            output_file = out_dir / md_file.with_suffix(".html").name
+
+            # 转换文件
+            convert_markdown_to_html(
+                input_file=str(md_file),
+                output_file=str(output_file),
+                embed_css=embed_css,
+            )
+            success_count += 1
+
+        except Exception as e:
+            print(f"转换失败 {md_file.name}: {e}")
+            failed_count += 1
+
+    print("-" * 50)
+    print(f"批量转换完成: 成功 {success_count} 个, 失败 {failed_count} 个")
+
+
+def interactive_mode():
+    """交互式模式：提示用户输入路径"""
+    print("=" * 60)
+    print("Markdown 转 HTML 批量转换工具")
+    print("=" * 60)
+    print()
+
+    # 获取用户输入的路径
+    while True:
+        input_dir = input("请输入要处理的目录路径 (输入 q 退出): ").strip()
+
+        if input_dir.lower() == "q":
+            print("已退出")
+            return
+
+        if not input_dir:
+            print("路径不能为空，请重新输入")
+            continue
+
+        input_path = Path(input_dir)
+
+        if not input_path.exists():
+            print(f"路径不存在: {input_dir}")
+            continue
+
+        if not input_path.is_dir():
+            print(f"不是一个目录: {input_dir}")
+            continue
+
+        break
+
+    # 询问是否递归处理子目录
+    while True:
+        recursive_input = input("是否递归处理子目录? (y/n, 默认 n): ").strip().lower()
+        if recursive_input in ["", "n", "no"]:
+            recursive = False
+            break
+        elif recursive_input in ["y", "yes"]:
+            recursive = True
+            break
+        else:
+            print("请输入 y 或 n")
+
+    # 询问是否嵌入 CSS
+    while True:
+        css_input = input("是否将 CSS 嵌入 HTML? (y/n, 默认 n): ").strip().lower()
+        if css_input in ["", "n", "no"]:
+            embed_css = False
+            break
+        elif css_input in ["y", "yes"]:
+            embed_css = True
+            break
+        else:
+            print("请输入 y 或 n")
+
+    print()
+    print("开始批量转换...")
+    print()
+
+    # 执行批量转换
+    batch_convert(
+        input_dir=input_dir,
+        recursive=recursive,
+        embed_css=embed_css,
+    )
 
 
 def main():
     """命令行入口"""
     parser = argparse.ArgumentParser(
-        description="将 Markdown 文件转换为 HTML",
+        description="将 Markdown 文件转换为 HTML（支持单文件和批量处理）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 示例:
+  # 交互式模式（会提示输入路径）
+  %(prog)s
+
+  # 单文件转换
   %(prog)s input.md                     # 输出为 input.html
   %(prog)s input.md -o output.html      # 指定输出文件
   %(prog)s input.md --title "我的文档"   # 指定页面标题
   %(prog)s input.md --embed-css         # 嵌入 CSS 样式
+
+  # 批量转换
+  %(prog)s --batch /path/to/docs        # 批量转换指定目录下的所有 .md 文件
+  %(prog)s --batch /path/to/docs -r     # 递归处理子目录
+  %(prog)s --batch /path/to/docs --embed-css  # 嵌入 CSS 样式
         """,
     )
 
-    parser.add_argument("input", help="输入的 Markdown 文件路径")
+    # 单文件转换参数
+    parser.add_argument("input", nargs="?", help="输入的 Markdown 文件路径")
     parser.add_argument(
         "-o", "--output", help="输出的 HTML 文件路径（默认为输入文件名.html）"
     )
@@ -216,18 +354,58 @@ def main():
         "--embed-css", action="store_true", help="将 CSS 样式嵌入 HTML 文件"
     )
 
+    # 批量转换参数
+    parser.add_argument(
+        "-b", "--batch", metavar="DIR", help="批量转换指定目录下的所有 Markdown 文件"
+    )
+    parser.add_argument(
+        "-r", "--recursive", action="store_true", help="递归处理子目录"
+    )
+
+    # 交互式模式
+    parser.add_argument(
+        "-i", "--interactive", action="store_true", help="交互式模式（提示输入路径）"
+    )
+
     args = parser.parse_args()
 
     try:
-        convert_markdown_to_html(
-            input_file=args.input,
-            output_file=args.output,
-            title=args.title,
-            embed_css=args.embed_css,
-        )
+        # 交互式模式
+        if args.interactive or (args.input is None and args.batch is None):
+            interactive_mode()
+            return
+
+        # 批量转换模式
+        if args.batch:
+            batch_convert(
+                input_dir=args.batch,
+                recursive=args.recursive,
+                embed_css=args.embed_css,
+            )
+            return
+
+        # 单文件转换模式
+        if args.input:
+            convert_markdown_to_html(
+                input_file=args.input,
+                output_file=args.output,
+                title=args.title,
+                embed_css=args.embed_css,
+            )
+            return
+
+        # 如果没有任何参数，显示帮助
+        parser.print_help()
+
     except FileNotFoundError as e:
         print(f"错误: {e}", file=sys.stderr)
         sys.exit(1)
+    except NotADirectoryError as e:
+        print(f"错误: {e}", file=sys.stderr)
+        sys.exit(1)
+    except KeyboardInterrupt:
+        print("\n操作已取消")
+        sys.exit(0)
     except Exception as e:
         print(f"转换失败: {e}", file=sys.stderr)
         sys.exit(1)
