@@ -5,7 +5,6 @@ Markdown to HTML Converter
 """
 
 import sys
-import argparse
 from pathlib import Path
 
 import markdown
@@ -361,88 +360,14 @@ def interactive_mode():
 # ============================================================
 
 def main():
-    """命令行入口"""
-    parser = argparse.ArgumentParser(
-        description="将 Markdown 文件转换为 HTML（支持单文件和批量处理）",
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""
-示例:
-  # 交互式模式（会提示输入路径）
-  %(prog)s
-
-  # 单文件转换（默认嵌入 CSS）
-  %(prog)s input.md                     # 输出为 input.html
-  %(prog)s input.md -o output.html      # 指定输出文件
-  %(prog)s input.md --title "我的文档"   # 指定页面标题
-  %(prog)s input.md --no-css            # 不嵌入 CSS 样式
-
-  # 批量转换
-  %(prog)s --batch /path/to/docs        # 批量转换指定目录下的所有 .md 文件
-  %(prog)s --batch /path/to/docs -r     # 递归处理子目录
-  %(prog)s --batch /path/to/docs --no-css  # 不嵌入 CSS 样式
-        """,
-    )
-
-    # 单文件转换参数
-    parser.add_argument("input", nargs="?", help="输入的 Markdown 文件路径")
-    parser.add_argument("-o", "--output", help="输出的 HTML 文件路径")
-    parser.add_argument("--title", help="HTML 页面标题（默认使用文件名）")
-    parser.add_argument(
-        "--no-css", action="store_true", help="不嵌入 CSS 样式（默认会嵌入）"
-    )
-
-    # 批量转换参数
-    parser.add_argument(
-        "-b", "--batch", metavar="DIR", help="批量转换指定目录下的所有 Markdown 文件"
-    )
-    parser.add_argument("-r", "--recursive", action="store_true", help="递归处理子目录")
-
-    # 交互式模式
-    parser.add_argument(
-        "-i", "--interactive", action="store_true", help="交互式模式（提示输入路径）"
-    )
-
-    args = parser.parse_args()
-
+    """程序入口：启动交互式模式"""
     try:
-        # 交互式模式 / 无参数默认进入
-        if args.interactive or (args.input is None and args.batch is None):
-            interactive_mode()
-            return
-
-        # 批量转换模式
-        if args.batch:
-            batch_convert(
-                input_dir=args.batch,
-                recursive=args.recursive,
-                no_css=args.no_css,
-            )
-            return
-
-        # 单文件转换模式
-        if args.input:
-            convert_markdown_to_html(
-                input_file=args.input,
-                output_file=args.output,
-                title=args.title,
-                no_css=args.no_css,
-            )
-            console.print(f"\n[bold green]✓ 成功转换:[/bold green] {args.input}")
-            return
-
-        parser.print_help()
-
-    except FileNotFoundError as e:
-        print(f"错误: {e}", file=sys.stderr)
-        sys.exit(1)
-    except NotADirectoryError as e:
-        print(f"错误: {e}", file=sys.stderr)
-        sys.exit(1)
+        interactive_mode()
     except KeyboardInterrupt:
-        print("\n操作已取消")
+        console.print("\n[yellow]操作已取消[/yellow]")
         sys.exit(0)
     except Exception as e:
-        print(f"转换失败: {e}", file=sys.stderr)
+        console.print(f"\n[red]程序发生错误: {e}[/red]")
         sys.exit(1)
 
 
