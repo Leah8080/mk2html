@@ -55,8 +55,8 @@ def batch_convert(
     failed_count = 0
 
     results_table = Table(title="转换结果", show_header=True, header_style="bold magenta")
-    results_table.add_column("状态", style="dim", width=12)
     results_table.add_column("文件名", style="cyan")
+    results_table.add_column("状态", style="dim", width=12)
     results_table.add_column("输出路径", style="green")
 
     with Progress(
@@ -81,15 +81,15 @@ def batch_convert(
                     no_css=no_css,
                 )
                 results_table.add_row(
-                    "[bold green]OK[/bold green]",
                     md_file.name,
+                    "[bold green]OK[/bold green]",
                     str(output_file.relative_to(out_dir)),
                 )
                 success_count += 1
             except Exception as e:
                 results_table.add_row(
-                    "[bold red]FAIL[/bold red]",
                     md_file.name,
+                    "[bold red]FAIL[/bold red]",
                     f"[red]{str(e)}[/red]",
                 )
                 failed_count += 1
