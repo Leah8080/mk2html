@@ -25,8 +25,41 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 # ============================================================
 
 THEMES = {
+    "minimal": {
+        "name": "极简风格 (体积最小)",
+        "css": """
+            body { font-family: sans-serif; line-height: 1.5; max-width: 800px; margin: auto; padding: 2em; color: #1a1a1a; }
+            h1, h2, h3 { border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+            pre { background: #f0f0f0; padding: 10px; border-radius: 3px; overflow: auto; }
+            code { background: #f0f0f0; padding: 2px 4px; border-radius: 3px; font-size: 0.9em; }
+            blockquote { border-left: 5px solid #ccc; padding-left: 15px; color: #666; margin: 1em 0; }
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+            img { max-width: 100%; }
+        """,
+        "pygments_style": None
+    },
+    "github": {
+        "name": "GitHub 风格",
+        "css": """
+            body { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; line-height: 1.5; background-color: #fff; padding: 45px; color: #24292e; }
+            .container { max-width: 1012px; margin: 0 auto; }
+            h1, h2, h3 { margin-top: 24px; margin-bottom: 16px; font-weight: 600; line-height: 1.25; border-bottom: 1px solid #eaecef; padding-bottom: .3em; }
+            a { color: #0366d6; text-decoration: none; }
+            a:hover { text-decoration: underline; }
+            blockquote { padding: 0 1em; color: #6a737d; border-left: .25em solid #dfe2e1; margin: 1em 0; }
+            pre { padding: 16px; overflow: auto; font-size: 85%; line-height: 1.45; background-color: #f6f8fa; border-radius: 3px; margin-bottom: 16px; }
+            code { padding: .2em .4em; margin: 0; font-size: 85%; background-color: rgba(27,31,35,.05); border-radius: 3px; font-family: SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace; }
+            pre code { background-color: transparent; padding: 0; }
+            table { border-spacing: 0; border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+            table th, table td { padding: 6px 13px; border: 1px solid #dfe2e1; }
+            table tr { background-color: #fff; border-top: 1px solid #c6cbd1; }
+            table tr:nth-child(2n) { background-color: #f6f8fa; }
+        """,
+        "pygments_style": "friendly"
+    },
     "default": {
-        "name": "极简蓝 (默认)",
+        "name": "极简蓝模式",
         "css": """
             * { margin: 0; padding: 0; box-sizing: border-box; }
             body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f5f5f5; padding: 20px; }
@@ -50,25 +83,6 @@ THEMES = {
         """,
         "pygments_style": "friendly"
     },
-    "github": {
-        "name": "GitHub 风格",
-        "css": """
-            body { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; line-height: 1.5; background-color: #fff; padding: 45px; color: #24292e; }
-            .container { max-width: 1012px; margin: 0 auto; }
-            h1, h2, h3 { margin-top: 24px; margin-bottom: 16px; font-weight: 600; line-height: 1.25; border-bottom: 1px solid #eaecef; padding-bottom: .3em; }
-            a { color: #0366d6; text-decoration: none; }
-            a:hover { text-decoration: underline; }
-            blockquote { padding: 0 1em; color: #6a737d; border-left: .25em solid #dfe2e1; margin: 1em 0; }
-            pre { padding: 16px; overflow: auto; font-size: 85%; line-height: 1.45; background-color: #f6f8fa; border-radius: 3px; margin-bottom: 16px; }
-            code { padding: .2em .4em; margin: 0; font-size: 85%; background-color: rgba(27,31,35,.05); border-radius: 3px; font-family: SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace; }
-            pre code { background-color: transparent; padding: 0; }
-            table { border-spacing: 0; border-collapse: collapse; width: 100%; margin-bottom: 16px; }
-            table th, table td { padding: 6px 13px; border: 1px solid #dfe2e1; }
-            table tr { background-color: #fff; border-top: 1px solid #c6cbd1; }
-            table tr:nth-child(2n) { background-color: #f6f8fa; }
-        """,
-        "pygments_style": "friendly"
-    },
     "dark": {
         "name": "深色模式 (One Dark)",
         "css": """
@@ -88,19 +102,5 @@ THEMES = {
             hr { border: 0; border-top: 1px solid #3e4451; margin: 2em 0; }
         """,
         "pygments_style": "one-dark"
-    },
-    "minimal": {
-        "name": "极简模式 (体积最小)",
-        "css": """
-            body { font-family: sans-serif; line-height: 1.5; max-width: 800px; margin: auto; padding: 2em; color: #1a1a1a; }
-            h1, h2, h3 { border-bottom: 1px solid #ccc; padding-bottom: 5px; }
-            pre { background: #f0f0f0; padding: 10px; border-radius: 3px; overflow: auto; }
-            code { background: #f0f0f0; padding: 2px 4px; border-radius: 3px; font-size: 0.9em; }
-            blockquote { border-left: 5px solid #ccc; padding-left: 15px; color: #666; margin: 1em 0; }
-            table { border-collapse: collapse; width: 100%; }
-            th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-            img { max-width: 100%; }
-        """,
-        "pygments_style": None
     }
 }

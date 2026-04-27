@@ -144,7 +144,7 @@ def interactive_mode():
 
     # 3. 其他选项
     recursive = Confirm.ask("是否递归处理子目录?", default=False)
-    no_css = not Confirm.ask("是否启用样式与代码高亮?", default=True)
+    no_css = False  # 始终开启样式与高亮
 
     console.print("\n[bold green]设置完成，开始处理...[/bold green]\n")
 
