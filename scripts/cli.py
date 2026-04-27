@@ -23,6 +23,7 @@ def batch_convert(
     recursive: bool = False,
     theme_key: str = "default",
     no_css: bool = False,
+    inline_images: bool = True,
 ):
     """批量转换目录下的所有 Markdown 文件"""
     input_path = Path(input_dir).resolve()
@@ -79,6 +80,7 @@ def batch_convert(
                     output_file=str(output_file),
                     theme_key=theme_key,
                     no_css=no_css,
+                    inline_images=inline_images,
                 )
                 results_table.add_row(
                     md_file.name,
@@ -144,6 +146,7 @@ def interactive_mode():
 
     # 3. 其他选项
     recursive = Confirm.ask("是否递归处理子目录?", default=False)
+    inline_images = Confirm.ask("是否将本地图片内联到 HTML 中 (实现单文件携带)?", default=True)
     no_css = False  # 始终开启样式与高亮
 
     console.print("\n[bold green]设置完成，开始处理...[/bold green]\n")
@@ -152,7 +155,8 @@ def interactive_mode():
         input_dir=input_dir, 
         recursive=recursive, 
         theme_key=theme_key, 
-        no_css=no_css
+        no_css=no_css,
+        inline_images=inline_images
     )
 
 def main():

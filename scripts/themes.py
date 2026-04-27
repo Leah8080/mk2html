@@ -2,6 +2,7 @@
 HTML 模板与 CSS 主题定义
 """
 
+# 支持侧边栏的通用模板
 HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -14,11 +15,35 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </style>
 </head>
 <body>
-    <div class="container">
-        {body}
+    <div class="app-wrapper {has_toc_class}">
+        {toc_html}
+        <main class="main-content">
+            <div class="container">
+                {body}
+            </div>
+        </main>
     </div>
 </body>
 </html>"""
+
+# ============================================================
+# 基础 CSS 片段
+# ============================================================
+
+TOC_LAYOUT_CSS = """
+    .app-wrapper.has-toc { display: flex; flex-direction: row-reverse; justify-content: flex-end; }
+    .sidebar { width: 260px; height: 100vh; position: sticky; top: 0; padding: 20px; border-right: 1px solid #eee; overflow-y: auto; background: inherit; font-size: 0.9em; }
+    .sidebar h2 { font-size: 1.1em; margin-bottom: 15px; border: none; }
+    .sidebar ul { list-style: none; margin-left: 10px; padding-left: 0; }
+    .sidebar li { margin-bottom: 8px; }
+    .sidebar a { color: inherit; text-decoration: none; opacity: 0.8; }
+    .sidebar a:hover { opacity: 1; color: #3498db; }
+    .main-content { flex: 1; min-width: 0; }
+    @media (max-width: 1000px) {
+        .app-wrapper.has-toc { flex-direction: column; }
+        .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid #eee; }
+    }
+"""
 
 # ============================================================
 # 主题定义
@@ -27,6 +52,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 THEMES = {
     "minimal": {
         "name": "极简风格 (体积最小)",
+        "has_toc": False,
         "css": """
             body { font-family: sans-serif; line-height: 1.5; max-width: 800px; margin: auto; padding: 2em; color: #1a1a1a; }
             h1, h2, h3 { border-bottom: 1px solid #ccc; padding-bottom: 5px; }
@@ -41,9 +67,12 @@ THEMES = {
     },
     "github": {
         "name": "GitHub 风格",
-        "css": """
-            body { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; line-height: 1.5; background-color: #fff; padding: 45px; color: #24292e; }
-            .container { max-width: 1012px; margin: 0 auto; }
+        "has_toc": True,
+        "css": TOC_LAYOUT_CSS + """
+            body { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; line-height: 1.5; background-color: #fff; color: #24292e; margin: 0; }
+            .sidebar { border-right-color: #eaecef; background-color: #fafbfc; }
+            .main-content { padding: 45px; }
+            .container { max-width: 900px; margin: 0 auto; }
             h1, h2, h3 { margin-top: 24px; margin-bottom: 16px; font-weight: 600; line-height: 1.25; border-bottom: 1px solid #eaecef; padding-bottom: .3em; }
             a { color: #0366d6; text-decoration: none; }
             a:hover { text-decoration: underline; }
@@ -60,10 +89,13 @@ THEMES = {
     },
     "default": {
         "name": "极简蓝模式",
-        "css": """
+        "has_toc": True,
+        "css": TOC_LAYOUT_CSS + """
             * { margin: 0; padding: 0; box-sizing: border-box; }
-            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f5f5f5; padding: 20px; }
-            .container { max-width: 900px; margin: 0 auto; background-color: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f5f5f5; }
+            .sidebar { background-color: #fff; border-right: 1px solid #ddd; }
+            .main-content { padding: 40px 20px; }
+            .container { max-width: 880px; margin: 0 auto; background-color: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
             h1, h2, h3, h4, h5, h6 { margin-top: 1.5em; margin-bottom: 0.5em; color: #2c3e50; }
             h1 { border-bottom: 2px solid #3498db; padding-bottom: 10px; }
             p { margin-bottom: 1em; }
@@ -85,9 +117,13 @@ THEMES = {
     },
     "dark": {
         "name": "深色模式 (One Dark)",
-        "css": """
-            body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #abb2bf; background-color: #282c34; padding: 40px; }
-            .container { max-width: 800px; margin: 0 auto; }
+        "has_toc": True,
+        "css": TOC_LAYOUT_CSS + """
+            body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #abb2bf; background-color: #282c34; margin: 0; }
+            .sidebar { background-color: #21252b; border-right: 1px solid #3e4451; color: #e5c07b; }
+            .sidebar a:hover { color: #e06c75; }
+            .main-content { padding: 40px 20px; }
+            .container { max-width: 850px; margin: 0 auto; }
             h1, h2, h3, h4 { color: #e06c75; margin-top: 1.5em; border-bottom: 1px solid #3e4451; padding-bottom: 5px; }
             a { color: #61afef; text-decoration: none; }
             a:hover { border-bottom: 1px solid #61afef; }
