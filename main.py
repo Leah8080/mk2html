@@ -206,7 +206,7 @@ def batch_convert(
         recursive: 是否递归处理子目录
         embed_css: 是否嵌入 CSS 样式
     """
-    input_path = Path(input_dir)
+    input_path = Path(input_dir).resolve()
 
     # 检查输入目录是否存在
     if not input_path.exists():
@@ -226,17 +226,23 @@ def batch_convert(
     print(f"找到 {len(md_files)} 个 Markdown 文件")
     print("-" * 50)
 
+    # 创建统一的输出目录（在输入目录的根目录下创建 out 文件夹）
+    out_dir = input_path / "out"
+    out_dir.mkdir(exist_ok=True)
+    print(f"输出目录: {out_dir}")
+    print()
+
     success_count = 0
     failed_count = 0
 
     for md_file in md_files:
         try:
-            # 创建输出目录（与 Markdown 文件同目录下的 out 文件夹）
-            out_dir = md_file.parent / "out"
-            out_dir.mkdir(exist_ok=True)
+            # 计算相对于输入目录的路径
+            relative_path = md_file.relative_to(input_path)
 
-            # 输出文件路径
-            output_file = out_dir / md_file.with_suffix(".html").name
+            # 在 out 目录下保持相同的目录结构
+            output_file = out_dir / relative_path.with_suffix(".html")
+            output_file.parent.mkdir(parents=True, exist_ok=True)
 
             # 转换文件
             convert_markdown_to_html(
@@ -252,6 +258,7 @@ def batch_convert(
 
     print("-" * 50)
     print(f"批量转换完成: 成功 {success_count} 个, 失败 {failed_count} 个")
+    print(f"输出目录: {out_dir}")
 
 
 def interactive_mode():
