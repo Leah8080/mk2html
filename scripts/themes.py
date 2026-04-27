@@ -31,7 +31,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 # ============================================================
 
 TOC_LAYOUT_CSS = """
-    .app-wrapper.has-toc { display: flex; flex-direction: row-reverse; justify-content: flex-end; }
+    .app-wrapper.has-toc { display: flex; flex-direction: row; }
     .sidebar { width: 260px; height: 100vh; position: sticky; top: 0; padding: 20px; border-right: 1px solid #eee; overflow-y: auto; background: inherit; font-size: 0.9em; }
     .sidebar h2 { font-size: 1.1em; margin-bottom: 15px; border: none; }
     .sidebar ul { list-style: none; margin-left: 10px; padding-left: 0; }
