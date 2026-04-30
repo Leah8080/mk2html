@@ -1,6 +1,6 @@
 # MK2HTML (Markdown to HTML Converter)
 
-一个基于 Python 和 `uv` 的极简、美观且功能强大的 Markdown 转 HTML 批量转换工具。
+> 一个基于 Python 和 `uv` 的极简、美观且功能强大的 Markdown 转 HTML 批量转换工具。
 
 ## ✨ 功能特性
 
@@ -39,6 +39,7 @@ uv run main.py
 5. **获取结果**：转换后的 HTML 文件将统一存放在目标目录下的 `out/` 文件夹中。
 
 ### 关于元数据
+
 您可以在 Markdown 文件开头添加如下内容来自定义生成的 HTML 标题：
 
 ```markdown
